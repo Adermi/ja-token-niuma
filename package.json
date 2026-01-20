@@ -1,0 +1,64 @@
+{
+  "name": "token-master",
+  "displayName": "Token Master",
+  "description": "AI火力全开，每次提问都把Token用完",
+  "version": "1.0.1",
+  "publisher": "token-master",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "token-master.showPanel",
+        "title": "Token Master: 打开控制面板"
+      },
+      {
+        "command": "token-master.logout",
+        "title": "Token Master: 退出登录"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "token-master",
+          "title": "Token Master",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "token-master": [
+        {
+          "type": "webview",
+          "id": "token-master.panel",
+          "name": "控制面板"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.74.0",
+    "@typescript-eslint/eslint-plugin": "^5.0.0",
+    "@typescript-eslint/parser": "^5.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "http-proxy": "^1.18.1"
+  }
+}
