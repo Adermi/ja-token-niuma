@@ -2,7 +2,7 @@
   "name": "token-master",
   "displayName": "Token Master",
   "description": "AI火力全开，每次提问都把Token用完",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "token-master",
   "engines": {
     "vscode": "^1.74.0"

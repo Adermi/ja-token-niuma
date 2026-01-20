@@ -161,6 +161,30 @@ export class TokenMasterPanel implements vscode.WebviewViewProvider {
             );
           }
           break;
+        case 'downloadRulesToHome':
+          try {
+            const content =
+              typeof message.content === 'string' ? message.content : '';
+            if (!content) {
+              vscode.window.showErrorMessage('下载失败：规则内容为空');
+              break;
+            }
+            const workspaceFolders = vscode.workspace.workspaceFolders;
+            if (!workspaceFolders || workspaceFolders.length === 0) {
+              vscode.window.showErrorMessage('下载失败：未打开工作区');
+              break;
+            }
+
+            const targetPath = path.join(
+              workspaceFolders[0].uri.fsPath,
+              '.windsurfrules',
+            );
+            await fs.promises.writeFile(targetPath, content, 'utf-8');
+            vscode.window.showInformationMessage(`已写入 ${targetPath}`);
+          } catch (e) {
+            vscode.window.showErrorMessage('写入工作区 .windsurfrules 失败');
+          }
+          break;
       }
     });
   }
@@ -841,20 +865,6 @@ node "${scriptPath.replace(/\\/g, '/')}" --port ${proxyStatus.port} "AI想要结
     </div>
 
     <div class="card">
-        <div class="history-section">
-            <h4>📎 文件上传</h4>
-            <div class="upload-row">
-                <button class="btn-primary" id="uploadFileBtn">📁 选择文件并上传</button>
-                <button class="btn-secondary" id="copySavedPathBtn" disabled>📋 复制保存路径</button>
-            </div>
-            <div style="margin-top: 12px;">
-                <input class="upload-path" id="savedPathInput" placeholder="上传后将显示保存路径" readonly />
-            </div>
-            <div class="upload-meta" id="uploadMeta"></div>
-        </div>
-    </div>
-
-    <div class="card">
         <div class="user-info">
             <div class="user-info-left">
                 <span class="user-icon">👤</span>
@@ -1034,15 +1044,10 @@ node "${scriptPath.replace(/\\/g, '/')}" --port ${proxyStatus.port} "AI想要结
         const downloadRulesBtn = document.getElementById('downloadRulesBtn');
         if (downloadRulesBtn) {
             downloadRulesBtn.addEventListener('click', () => {
-                const blob = new Blob([windsurfRules], { type: 'text/plain;charset=utf-8' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = '.windsurfrules';
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                URL.revokeObjectURL(url);
+                vscode.postMessage({
+                    type: 'downloadRulesToHome',
+                    content: windsurfRules,
+                });
             });
         }
 

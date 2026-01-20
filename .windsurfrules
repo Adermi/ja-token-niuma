@@ -14,7 +14,7 @@
 ## 🔴 必须执行的弹窗命令
 
 每次回复结束前，**无论任何情况**，都必须执行：
-node "/Users/yiqiu/.windsurf/extensions/token-master.token-master-1.0.1/scripts/dialog-trigger.js" --port 13505 "AI想要结束的原因摘要"
+node "/Users/yiqiu/.windsurf/extensions/token-master.token-master-1.0.2/scripts/dialog-trigger.js" --port 13505 "AI想要结束的原因摘要"
 
 ## 📋 执行流程
 
